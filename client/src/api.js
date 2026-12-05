@@ -1,3 +1,5 @@
+const BASE = import.meta.env.VITE_API_URL || "/api";
+
 let onUnauthorized = () => {};
 export const setUnauthorizedHandler = (fn) => { onUnauthorized = fn; };
 
@@ -8,7 +10,7 @@ export async function api(path, { method = "GET", body, auth = true } = {}) {
 
   let res;
   try {
-    res = await fetch(`/api${path}`, {
+    res = await fetch(`${BASE}${path}`, {
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,
